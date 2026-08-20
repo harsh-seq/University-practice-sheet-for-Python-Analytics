@@ -555,4 +555,63 @@ matrix = np.eye(5) * 5
 print(matrix)
 
 
-###### 
+###### PANDAS #####
+
+# Q4 pandas series from dictionary 
+import pandas as pd
+
+dictionary = {'XII':25, 'XI':30, 'X':50}
+
+series = pd.Series(dictionary)
+print(series)
+
+# i sort on index 
+print(series.sort_index())
+
+# ii sort on values 
+print(series.sort_values())
+
+## series from numpy array and then 10 random values 
+
+import numpy as np
+import pandas as pd
+
+arr = np.random.randint(1,101,10)
+
+series = pd.Series(arr)
+print(series)
+
+# find max and min value 
+
+max_value = series.max()
+print("Maximum value:", max_value)
+
+min_value = series.min()
+print("Minimum value:", min_value)
+
+print("Position of maximum:", series.idxmax())
+print("Position of minimum:", series.idxmin())
+
+# min()     → smallest value
+# idxmin()  → position of smallest value
+
+# max()     → largest value
+# idxmax()  → position of largest value
+
+## series of week as index labels and forecast max and min temp
+
+import pandas as pd
+
+temperature = pd.Series(
+    [25,40,18,27,32,39,28],
+    index = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+
+)
+
+print(temperature)
+
+print("Temperature on 4th day:",temperature.iloc[3])
+print("Temperature on Friday:",temperature.loc['Tuesday'])
+
+# .iloc[]       → position
+# ["label"]     → label
