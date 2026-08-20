@@ -1,0 +1,558 @@
+print("hello world myself harshit")
+
+if 10>5:
+    print("10 is greater than 5")
+
+for i in range(5):
+    print(i)        
+
+
+## for practice q3 is about importing a module named math for calculations here 
+
+
+import math
+from time import time
+
+x1 = float(input("Enter the first number x1: "))
+y1 = float(input("Enter the first number y1: "))
+x2 = float(input("Enter the second number x2:"))
+y2 = float(input("Enter the second number y2: "))
+
+distance = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+print("The distance between the 2 points is:",)
+
+
+import math
+x1 = float(input("Enter the first number x1: "))
+y1 = float(input("Enter the first number y1: "))
+
+sum = x1 + y1
+print("The sum of the two numbers is:", sum)
+
+
+for i in range(2,11):
+    print("1",i,"=",1/i)
+
+
+number = int(input("Enter a number:"))
+
+while number > 0:
+    print(number)
+    number = number - 1
+
+
+# program to print find the sum of even Fibonacci numbers up to a given limit not exceeding 4 million 
+
+a = 1
+b = 2
+
+sum = 2
+while True:
+    c = a + b
+    if c > 4000000:
+        break
+    if c % 2 == 0:
+        sum += c
+    a = b
+    b = c
+
+print("sum",sum)   
+
+
+## Dictionary of Birthdays split and join method to get the month and day from the date string
+
+birthdays = {
+    "Harshit": "1999-01-01",
+    "Alice": "2000-05-15",
+    "Bob": "1998-12-25"
+}
+
+name = input("Enter a name:")
+
+if name in birthdays:
+    print("Birhtday:",birthdays[name])
+
+else:
+    print("Name not found in the dictionary.")    
+
+## zip dict 
+
+students = ["Alice", "Bob", "Charlie"]
+marks = [85, 92, 78]
+
+student_marks = dict(zip(students,marks))
+
+print(student_marks)
+
+
+## file handling 
+
+# count character frequency in a file 
+
+with open("sample.txt","r")as file:
+    text = file.read()
+
+frequency = {}
+
+for char in text:
+    if char in frequency:
+        frequency[char] +=1
+    else: 
+        frequency[char] =1
+
+print("Character frequency:")        
+print(frequency)
+
+## order reversal 
+
+with open ("sample.txt","r")as file:
+
+    for line in file:
+        line = line.strip() # remove newline character(\n)
+        print(line[::-1]) # reverse and print the line
+
+## why strip 
+# ans - To remove newline (\n) and other unwanted
+#  whitespace from the beginning and end of the line
+
+
+
+## q16 
+
+# program to count characters ,words and lines in a file
+
+# file handling process
+
+with open ("sample.txt","r")as file:
+    text = file.read()
+
+characters = len(text)
+
+words = len(text.split())
+
+lines = len(text.splitlines())
+
+print("Number of characters:",characters)
+print("Number of words:",words)
+print("Number of lines:",lines)
+
+# | Method         | Purpose                       |
+# | -------------- | ----------------------------- |
+# | `split()`      | Break text into words         |
+# | `join()`       | Combine strings               |
+# | `strip()`      | Remove surrounding whitespace |
+# | `splitlines()` | Break text into lines         |
+# | `[::-1]`       | Reverse a string              |
+# | `len()`        | Count elements                |
+
+
+
+## q16 
+
+import math
+
+def ball_collide(ball1, ball2):
+
+    x1, y1, r1 = ball1
+    x2, y2, r2 = ball2
+
+    distance = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+
+    return distance <= (r1 + r2)
+
+
+ball1 = (2, 3, 4)
+ball2 = (7, 5, 3)
+
+print(ball_collide(ball1, ball2))
+
+
+## mean mode median 
+
+import statistics 
+
+numbers = [12,15,22,43,54,65,76,87,98]
+
+print("Mean:",statistics.mean(numbers))
+print("Median:",statistics.median(numbers))
+print("Mode:",statistics.mode(numbers))  # Note: This will raise an error if there
+
+# Q1. What is mean?
+
+# Average of all values.
+
+# Q2. What is median?
+
+# The middle value after sorting.
+
+# Q3. What is mode?
+
+# The most frequently occurring value.
+
+#------
+
+def naraly_equal(a,b):
+    if len(a) != len(b):
+        return False  ## != means not equal 
+
+    count = 0 
+
+    for i in range(len(a)):
+        if a[i] != b[i]:
+            count +=1
+
+            return count ==1
+
+
+ ##
+
+def dups(numbers):
+    seen = set()
+    duplicates = set()
+
+    for num in numbers:
+
+        if num in seen:
+            duplicates.add(num)
+        else:
+            seen.add(num)
+
+    return list(duplicates)
+
+numbers = [1, 2, 3, 4, 5, 2, 3, 6, 7, 8, 1]
+
+print("Duplicate numbers:", dups(numbers))
+
+
+
+
+
+
+
+## =========================================================================================================
+
+
+
+
+
+
+## ANALYTICS /COMPUTATION USING PYTHON 
+
+# Q1 IS about a list and avg of 10 but without manual so we will run a loop 
+
+ages = []
+
+for i in range(10):
+    age = int(input("Enter age:"))
+    ages.append(age)
+
+    total = 0 
+
+for age in ages:
+    total = total + age 
+
+average = total /10
+
+print("Average age:",average)
+
+# q1b list and dictionary to store the name and age of 10 people and then calculate the average age
+
+fruits = ["Apple","Mango","Peach","Banana"]
+prices = [100,80,150,70]
+
+fruit_prices = {}
+
+for i in range(4):
+    fruit_prices[fruits[i]] = prices[i]
+
+print(fruit_prices)    
+
+## numpy arrays
+
+import numpy as np
+import time 
+
+my_list = list(range(10000000))
+my_array = np.arange(10000000)
+
+print(len(my_list))
+print(my_array.size)
+
+# just to check the time code - no need to memorize this 
+
+# Python list
+start = time.time()
+
+total = 0
+for x in my_list:
+    total += x
+
+list_time = time.time() - start
+
+
+# NumPy array
+start = time.time()
+
+total = np.sum(my_array)
+
+numpy_time = time.time() - start
+
+
+print("List time:", list_time)
+print("NumPy time:", numpy_time)
+
+##  q2 array reshaping 
+
+import numpy as np 
+arr = np.arange(50,100,5)
+print(arr)
+
+arr = arr.reshape(5,2)
+print(arr)
+
+arr = arr.reshape(10,1)
+print(arr)
+
+# 3b
+
+import numpy as np
+arr = np.random.randint(1,101,10)
+print(arr)
+
+# 1 → starting value
+# 101 → upper limit not included
+# 10 → generate 10 numbers
+
+print("Minimum:",np.min(arr))
+print("Maximum:",np.max(arr))
+print("Mean:",np.mean(arr))
+print("Median:",np.median(arr))
+print("Standard Deviation:",np.std(arr))
+
+unique = np.unique(arr)
+print("Unique values:",unique)
+
+
+## 3c - 2d array 
+
+import numpy as np 
+
+a = np.array([[1,4],
+              [9,16]])
+
+b = np.array([[4,6],
+              [7,9]])
+
+result = a+b
+print("Result of addition:")
+print(result)
+
+sqrt_result = np.sqrt(result)
+
+print("Square root:")
+print(sqrt_result)
+
+
+## 3d play with arrays 
+
+import numpy as np 
+intArray = np.array([
+    [34,43,73],
+    [82,22,12],
+    [53,94,66]
+])
+
+
+
+# q3di dlt the 2 column of the array 
+# so we have to dlt the index 1 of the array , index0 = 1 coulumn , index 1 = second coulumn , index 2 = third column
+# axis = 0 rows 
+# axis = 1 columns 
+
+result =np.delete(intArray,1,axis=1)
+print(result)
+
+# sort the array by 2 row 
+
+order = np.argsort(intArray[1,:])
+# intArray[1, :] means: second row + all column
+# so argsort() gives the indices that would sort the second row.
+# 12 is on index 2 , 22 is on index 1 , 82 is on index 0 
+
+# now re arrange the columns 
+
+result = intArray[:,order]
+print(result)
+
+# II. Sort the array by the second row
+#
+# Original array:
+#
+#          Col 0   Col 1   Col 2
+#            ↓       ↓       ↓
+# Row 0     34      43      73
+# Row 1     82      22      12   ← second row (used for sorting)
+# Row 2     53      94      66
+#
+# Step 1: Take only the second row:
+# [82, 22, 12]
+#
+# Step 2: Sort this row:
+# [12, 22, 82]
+#
+# Their original column positions are:
+# 12 → Col 2
+# 22 → Col 1
+# 82 → Col 0
+#
+# Therefore, the required column order is:
+# [2, 1, 0]
+#
+# IMPORTANT:
+# We are NOT sorting all rows separately.
+# The second row only tells us the order in which
+# the COLUMNS should be rearranged.
+#
+# Original columns:
+#
+# Col 0       Col 1       Col 2
+#  34          43          73
+#  82          22          12
+#  53          94          66
+#
+# Rearrange columns as: Col 2 → Col 1 → Col 0
+#
+# Result:
+#
+#  73          43          34
+#  12          22          82
+#  66          94          53
+#
+# So the whole array changes because the ENTIRE columns
+# move together with all their values.
+
+# 2 row,column bola gya h to means index value 1 || 3row, column bola gya h to index value 2
+
+##### Q3 III PART SORT THE ARRAY BY THE SECOND COLUMN
+
+# so 2 column means index 1 , so we will use argsort() on the second column to get the order of rows based on that column.
+import numpy as np 
+
+intArray = np.array([
+    [34, 43, 73],
+    [82, 22, 12],
+    [53, 94, 66]
+])
+
+# III. Sort the array by the second column
+#
+# Original:
+#
+#          Col 0   Col 1   Col 2
+#            ↓       ↓       ↓
+# Row 0     34      43      73
+# Row 1     82      22      12
+# Row 2     53      94      66
+#
+# Second column = [43, 22, 94]
+#
+# Sorted second column = [22, 43, 94]
+#
+# Their row positions are:
+# 22 → Row index 1
+# 43 → Row index 0
+# 94 → Row index 2
+#
+# Therefore row order = [1, 0, 2]
+#
+# Here, the SECOND COLUMN decides the order,
+# so the ENTIRE ROWS are rearranged.
+
+order = np.argsort(intArray[:, 1])
+result = intArray[order]
+
+print(result)
+
+# Sort by SECOND ROW
+#         ↓
+# Row decides order
+#         ↓
+# COLUMNS move
+
+
+# Sort by SECOND COLUMN
+#         ↓
+# Column decides order
+#         ↓
+# ROWS move
+
+####### 3 iv part find row wise maximum element 
+
+import numpy as np
+
+intArray = np.array([
+    [34, 43, 73],
+    [82, 22, 12],
+    [53, 94, 66]
+])
+
+row_max = np.max(intArray,axis = 1)
+print(row_max)
+
+# axis=0 → move DOWN the rows → work column-wise = so axis= 0 columns
+# axis=1 → move ACROSS the columns → work row-wise = so axis=1 rows
+
+##### 3 v part find column wise maximum element 
+
+import numpy as np 
+
+intArray = np.array([
+    [34, 43, 73],
+    [82, 22, 12],
+    [53, 94, 66]
+])
+
+col_max = np.max(intArray,axis=0)
+print(col_max)
+
+### v part swap the first 2 columns 
+
+import numpy as np 
+
+intArray = np.array([
+    [34, 43, 73],
+    [82, 22, 12],
+    [53, 94, 66]
+])
+
+# Swap the first 2 columns
+intArray[:, [0, 1]] = intArray[:, [1, 0]]
+print(intArray)
+
+#  syntax : means all rows
+
+# arr[:, 1]   # all rows, column 1
+# arr[1, :]   # row 1, all columns
+
+## retreive all the even numbers from the array 
+
+import numpy as np
+
+intArray = np.array([
+    [34, 43, 73],
+    [82, 22, 12],
+    [53, 94, 66]
+])
+
+even_numbers = intArray[intArray % 2 == 0]
+print(even_numbers)
+
+
+### q3 create an identity matrix size 5*5 with all diagonal elemenets set to value 5 
+
+import numpy as np 
+matrix = np.eye(5) * 5
+print(matrix)
+
+
+###### 
