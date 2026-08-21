@@ -1,31 +1,27 @@
-import pandas as pd
+import pandas as pd 
+import seaborn as sns
 
-section_A = pd.DataFrame({
-    "Name": ["Aroma", "Kiran", "Rayan", "Rohan", "Amit",
-             "Yash", "Mona", "Kartik", "Kavita", "Pooja"],
+penguins = sns.load_dataset("penguins")
+sns.load_dataset("penguins")
 
-    "Percentage": [79.5, 29.0, 90.5, None, 32.0,
-                   65.0, 56.0, None, 29.0, 89.0],
+print(penguins.head())
 
-    "Qualify": ["yes", "no", "yes", "no", "no",
-                "yes", "yes", None, "no", None]
-})
+## loading the dataset done now the list no. of observatiosn /records of datframe 
 
-print(section_A)
+print("Number of observations:",penguins.shape[0])
+print("Number of attributes:",penguins.shape[1])
 
-# another dataframe 
+# shape[0] → number of rows
+# shape[1] → number of columns
 
-section_B = pd.DataFrame({
-    "Name": ["Parveen", "Ahil", "Shaila", "Shruti", "Mark"],
+# Display attribute/column names
+print("Attribute names:")
+print(penguins.columns)
 
-    "Percentage": [89.5, 92.0, 90.5, 91.5, 90.0],
+# Display row indexes
+print("\nRow indexes:")
+print(penguins.index)
 
-    "Qualify": ["yes", "yes", "yes", "yes", "yes"]
-})
-
-print(section_B)
-
-# next part e is about merging the 2 dataframes 
-
-combined = pd.concat([section_A, section_B], ignore_index=True)
-print(combined)
+# Display datatype of each attribute
+print("\nData types:")
+print(penguins.dtypes)
