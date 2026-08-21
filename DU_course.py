@@ -701,4 +701,103 @@ print(penguins.tail(5))
 
 # head() beginning & tail - ending 
 
-## e 2 column of 3 and 4 th records 
+
+
+
+########## pandas and numpy library questions ###########
+
+# create a dataframe with 6 columns and thirty rows with randomly generated values
+
+import numpy as np 
+import pandas as pd
+
+data = np.random.rand(30,6)
+df = pd.DataFrame(data)
+
+print(df)
+
+### q6b 
+
+# Q6(b): Replace at least 20 random values with NaN
+#
+# Our DataFrame has:
+# 30 rows × 6 columns = 180 total cells
+#
+# np.random.choice() selects 20 random cell positions.
+# replace=False ensures that the same cell is not selected twice.
+#
+# The selected position is a single number (0–179).
+# We convert it into a row and column:
+#
+#     row = pos // 6   → gives the row number
+#     col = pos % 6    → gives the column number
+#
+# Example:
+#     pos = 23
+#     23 // 6 = 3  → row 3
+#     23 % 6  = 5  → column 5
+#
+# Therefore:
+#     df.iloc[3, 5] = np.nan
+#     → makes the selected cell missing.
+#
+# Process:
+# 180 cells → choose 20 unique random positions
+#            → convert position to row + column
+#            → replace those cells with NaN
+
+positions = np.random.choice(30 * 6, 20, replace=False)
+
+for pos in positions:
+    row = pos // 6
+    col = pos % 6
+    df.iloc[row, col] = np.nan
+
+print(df)
+
+## asking for number of missing values in each attribute 
+missing = df.insult().sum()
+print(missing)
+
+# isnull() checks every cell:
+#     True  → value is missing
+#     False → value is present
+
+# Q6(d): Remove rows having more than 70% missing values
+#
+# isnull() identifies missing values:
+#     True  → missing
+#     False → present
+#
+# mean(axis=1) calculates the proportion of missing
+# values in each row.
+#
+# axis=1 → calculate row-wise.
+#
+# We keep rows where the missing percentage is
+# 70% or less and therefore remove rows with
+# more than 70% missing values.
+
+missing_percentage = df.isnull().mean(axis=1)
+
+df = df[missing_percentage <= 0.70]
+
+print(df)
+
+# Q6(e): Normalize attributes to the range 0 to 1
+#
+# Min-Max normalization:
+#
+# normalized = (x - min) / (max - min)
+#
+# df.min() finds the minimum of each column.
+# df.max() finds the maximum of each column.
+#
+# The smallest value becomes 0
+# and the largest value becomes 1.
+#
+# Missing values (NaN) remain missing.
+
+df_normalized = (df - df.min()) / (df.max() - df.min())
+
+print(df_normalized)
