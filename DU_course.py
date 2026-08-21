@@ -615,3 +615,47 @@ print("Temperature on Friday:",temperature.loc['Tuesday'])
 
 # .iloc[]       → position
 # ["label"]     → label
+
+### q4 e create the dataframes -2  and then retrieve 
+
+import pandas as pd
+
+section_A = pd.DataFrame({
+    "Name": ["Aroma", "Kiran", "Rayan", "Rohan", "Amit",
+             "Yash", "Mona", "Kartik", "Kavita", "Pooja"],
+
+    "Percentage": [79.5, 29.0, 90.5, None, 32.0,
+                   65.0, 56.0, None, 29.0, 89.0],
+
+    "Qualify": ["yes", "no", "yes", "no", "no",
+                "yes", "yes", None, "no", None]
+})
+
+print(section_A)
+
+# another dataframe 
+
+section_B = pd.DataFrame({
+    "Name": ["Parveen", "Ahil", "Shaila", "Shruti", "Mark"],
+
+    "Percentage": [89.5, 92.0, 90.5, 91.5, 90.0],
+
+    "Qualify": ["yes", "yes", "yes", "yes", "yes"]
+})
+
+print(section_B)
+
+# next part e is about merging the 2 dataframes 
+
+combined = pd.concat([section_A, section_B], ignore_index=True)
+print(combined)
+
+
+# ignore_index=False  → keep old indexes
+# ignore_index=True   → throw away old indexes + make new 0,1,2,3...
+
+## q 4 f to filter students with marks above 80 and all 
+
+result = combined[combined["Percentage"] > 80]
+
+print(result)

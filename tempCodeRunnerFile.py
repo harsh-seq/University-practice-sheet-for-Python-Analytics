@@ -1,15 +1,31 @@
 import pandas as pd
 
-temperature = pd.Series(
-    [25,40,18,27,32,39,28],
-    index = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+section_A = pd.DataFrame({
+    "Name": ["Aroma", "Kiran", "Rayan", "Rohan", "Amit",
+             "Yash", "Mona", "Kartik", "Kavita", "Pooja"],
 
-)
+    "Percentage": [79.5, 29.0, 90.5, None, 32.0,
+                   65.0, 56.0, None, 29.0, 89.0],
 
-print(temperature)
+    "Qualify": ["yes", "no", "yes", "no", "no",
+                "yes", "yes", None, "no", None]
+})
 
-print("Temperature on 4th day:",temperature.iloc[3])
-print("Temperature on Friday:",temperature.loc['Tuesday'])
+print(section_A)
 
-# .iloc[]       → position
-# ["label"]     → label
+# another dataframe 
+
+section_B = pd.DataFrame({
+    "Name": ["Parveen", "Ahil", "Shaila", "Shruti", "Mark"],
+
+    "Percentage": [89.5, 92.0, 90.5, 91.5, 90.0],
+
+    "Qualify": ["yes", "yes", "yes", "yes", "yes"]
+})
+
+print(section_B)
+
+# next part e is about merging the 2 dataframes 
+
+combined = pd.concat([section_A, section_B], ignore_index=True)
+print(combined)
