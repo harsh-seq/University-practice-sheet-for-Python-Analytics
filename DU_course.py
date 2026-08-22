@@ -952,3 +952,65 @@ sns.pairplot(
 plt.show()
 
 
+########################### MACHINE LEARNING #############
+
+## Q8 consider mpg dataset of seaborn library and apply linear regression to estimate mpg
+
+import seaborn as sns
+from sklearn.linear_model import LinearRegression
+
+## load mpg dataset
+mpg = sns.load_dataset("mpg")
+
+# Remove rows with missing values in required columns
+data = mpg[["mpg", "weight", "cylinders", "displacement"]].dropna()
+
+# Features
+x = data[["weight", "cylinders", "displacement"]]
+
+# target 
+y = data["mpg"]
+
+
+# create linear regression model 
+model = LinearRegression()
+
+
+# train the model 
+model.fit(x,y)
+
+# predictions mpg
+
+# predictions = model.predict(x)
+# print(predictions)
+
+## this running all predictions with around 390 values 
+
+
+## hence we creating a single prediction case test value 
+
+new_car = [[3000,6,250]]
+prediction = model.predict(new_car)
+print(prediction)
+
+# here car with weight = 3000 , cylinders = 6 , displacement = 250 
+# predicted mpg  22.48 
+
+# TRAINING
+# X + actual y
+#      ↓
+# model.fit(X, y)
+#      ↓
+# MODEL LEARNS
+#      ↓
+# ────────────────────────────
+# NEW CAR
+# weight = 3000
+# cylinders = 6
+# displacement = 250
+#      ↓
+# model.predict(new_car)
+#      ↓
+# [22.48]
+#      ↓
+# Predicted MPG ≈ 22.48

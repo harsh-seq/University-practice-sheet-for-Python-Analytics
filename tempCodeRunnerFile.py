@@ -1,30 +1,36 @@
-from sklearn.datasets import load_iris
-import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.linear_model import LinearRegression
 
-# Load Iris dataset
-iris = load_iris()
+## load mpg dataset
+mpg = sns.load_dataset("mpg")
 
-# Create four histograms
-plt.hist(iris.data[:, 0], bins=10)
-plt.xlabel("Sepal Length (cm)")
-plt.ylabel("Frequency")
-plt.title("Distribution of Sepal Length")
-plt.show()
+# Remove rows with missing values in required columns
+data = mpg[["mpg", "weight", "cylinders", "displacement"]].dropna()
 
-plt.hist(iris.data[:, 1], bins=10)
-plt.xlabel("Sepal Width (cm)")
-plt.ylabel("Frequency")
-plt.title("Distribution of Sepal Width")
-plt.show()
+# Features
+x = data[["weight", "cylinders", "displacement"]]
 
-plt.hist(iris.data[:, 2], bins=10)
-plt.xlabel("Petal Length (cm)")
-plt.ylabel("Frequency")
-plt.title("Distribution of Petal Length")
-plt.show()
+# target 
+y = data["mpg"]
 
-plt.hist(iris.data[:, 3], bins=10)
-plt.xlabel("Petal Width (cm)")
-plt.ylabel("Frequency")
-plt.title("Distribution of Petal Width")
-plt.show()
+
+# create linear regression model 
+model = LinearRegression()
+
+
+# train the model 
+model.fit(x,y)
+
+# predictions mpg
+
+# predictions = model.predict(x)
+# print(predictions)
+
+## this running all predictions with around 390 values 
+
+
+## hence we creating a single prediction case test value 
+
+new_car = [[3000,6,250]]
+prediction = model.predict(new_car)
+print(prediction)
