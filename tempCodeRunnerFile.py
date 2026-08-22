@@ -1,46 +1,30 @@
-import numpy as np 
-import pandas as pd
+from sklearn.datasets import load_iris
+import matplotlib.pyplot as plt
 
-data = np.random.rand(30,6)
-df = pd.DataFrame(data)
+# Load Iris dataset
+iris = load_iris()
 
-print(df)
+# Create four histograms
+plt.hist(iris.data[:, 0], bins=10)
+plt.xlabel("Sepal Length (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Sepal Length")
+plt.show()
 
-### q6b 
+plt.hist(iris.data[:, 1], bins=10)
+plt.xlabel("Sepal Width (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Sepal Width")
+plt.show()
 
-# Q6(b): Replace at least 20 random values with NaN
-#
-# Our DataFrame has:
-# 30 rows × 6 columns = 180 total cells
-#
-# np.random.choice() selects 20 random cell positions.
-# replace=False ensures that the same cell is not selected twice.
-#
-# The selected position is a single number (0–179).
-# We convert it into a row and column:
-#
-#     row = pos // 6   → gives the row number
-#     col = pos % 6    → gives the column number
-#
-# Example:
-#     pos = 23
-#     23 // 6 = 3  → row 3
-#     23 % 6  = 5  → column 5
-#
-# Therefore:
-#     df.iloc[3, 5] = np.nan
-#     → makes the selected cell missing.
-#
-# Process:
-# 180 cells → choose 20 unique random positions
-#            → convert position to row + column
-#            → replace those cells with NaN
+plt.hist(iris.data[:, 2], bins=10)
+plt.xlabel("Petal Length (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Petal Length")
+plt.show()
 
-positions = np.random.choice(30 * 6, 20, replace=False)
-
-for pos in positions:
-    row = pos // 6
-    col = pos % 6
-    df.iloc[row, col] = np.nan
-
-print(df)
+plt.hist(iris.data[:, 3], bins=10)
+plt.xlabel("Petal Width (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Petal Width")
+plt.show()

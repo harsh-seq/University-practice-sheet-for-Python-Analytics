@@ -801,3 +801,154 @@ print(df)
 df_normalized = (df - df.min()) / (df.max() - df.min())
 
 print(df_normalized)
+
+
+#######################################################3
+
+
+########## iris dataset load ans matplotlib or seaborn for visualization ###########################
+
+from sklearn.datasets import load_iris
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# load iris dataset
+iris = load_iris()
+
+# convert the sklearn dataset into a pandas dataframe
+df = pd.DataFrame(
+    iris.data,
+    columns= iris.feature_names
+)
+
+print(df.head())
+
+# Scatter plot: petal length vs petal width
+sns.scatterplot(
+    x=iris.data[:, 2],
+    y=iris.data[:, 3],
+    hue=iris.target
+)
+
+plt.xlabel("Petal Length (cm)")
+plt.ylabel("Petal Width (cm)")
+plt.title("Petal Length vs Petal Width")
+plt.show()
+
+# iris.data[:, 2] → all rows, petal length
+# iris.data[:, 3] → all rows, petal width
+# scatterplot → relationship between two numerical variables
+
+
+# Q7(b): Histograms for all four Iris attributes
+
+from sklearn.datasets import load_iris
+import matplotlib.pyplot as plt
+
+# Load Iris dataset
+iris = load_iris()
+
+# Create four histograms
+plt.hist(iris.data[:, 0], bins=10)
+plt.xlabel("Sepal Length (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Sepal Length")
+plt.show()
+
+plt.hist(iris.data[:, 1], bins=10)
+plt.xlabel("Sepal Width (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Sepal Width")
+plt.show()
+
+plt.hist(iris.data[:, 2], bins=10)
+plt.xlabel("Petal Length (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Petal Length")
+plt.show()
+
+plt.hist(iris.data[:, 3], bins=10)
+plt.xlabel("Petal Width (cm)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Petal Width")
+plt.show()
+
+
+
+# Q7(c): Pie chart showing the frequency count of each flower type
+#
+# iris.target contains numerical labels:
+#     0 → Setosa
+#     1 → Versicolor
+#     2 → Virginica
+#
+# np.bincount() counts how many times each label occurs.
+#
+# Example:
+#     [0, 0, 1, 1, 1, 2, 2]
+#          ↓
+#     [2, 3, 2]
+#
+# Therefore:
+#     counts[0] → number of Setosa flowers
+#     counts[1] → number of Versicolor flowers
+#     counts[2] → number of Virginica flowers
+#
+# plt.pie() converts these frequency counts into
+# proportional slices of a pie chart.
+
+counts = np.bincount(iris.target)
+
+labels = iris.target_names
+
+plt.pie(
+    counts,
+    labels=labels,
+    autopct="%1.1f%%"
+)
+
+plt.title("Frequency of Iris Flower Types")
+plt.show()
+
+# Q7(d): Pair plot showing the relationship between
+# every pair of Iris attributes
+#
+# A pair plot automatically compares every numerical
+# attribute with every other numerical attribute.
+#
+# Iris has four attributes:
+#     sepal length
+#     sepal width
+#     petal length
+#     petal width
+#
+# The off-diagonal plots show relationships between
+# pairs of attributes.
+#
+# The diagonal shows the distribution of each
+# individual attribute.
+#
+# hue="species" uses flower species to distinguish
+# Setosa, Versicolor and Virginica.
+#
+# Instead of manually creating many scatter plots,
+# pairplot() creates the complete pairwise comparison
+# automatically.
+
+df = pd.DataFrame(
+    iris.data,
+    columns=iris.feature_names
+)
+
+# Convert numerical target labels into species names
+df["species"] = iris.target_names[iris.target]
+
+sns.pairplot(
+    df,
+    hue="species"
+)
+
+plt.show()
+
+
